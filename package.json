@@ -1,0 +1,10 @@
+{
+  "name": "public-build-note-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependency-free browser utility for drafting evidence-aware public build notes.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tools/check.mjs"
+  }
+}

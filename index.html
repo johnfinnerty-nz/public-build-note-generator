@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    >
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="A cautious public build note generator for turning small project changes into clear changelog, README, and article notes.">
+    <meta name="author" content="John Finnerty">
+    <title>Public Build Note Generator | John Finnerty</title>
+    <meta name="theme-color" content="#101820">
+    <link rel="canonical" href="https://www.johnfinnerty.co.nz/public-build-note-generator.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_NZ">
+    <meta property="og:site_name" content="John Finnerty Tech Consulting">
+    <meta property="og:title" content="Public Build Note Generator">
+    <meta property="og:description" content="A cautious build note generator for turning small changes into clear public notes with evidence, review, AI assistance, and limits.">
+    <meta property="og:url" content="https://www.johnfinnerty.co.nz/public-build-note-generator.html">
+    <meta property="og:image" content="https://www.johnfinnerty.co.nz/assets/portfolio-hero.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://www.johnfinnerty.co.nz/public-build-note-generator.html#webpage",
+            "url": "https://www.johnfinnerty.co.nz/public-build-note-generator.html",
+            "name": "Public Build Note Generator",
+            "isPartOf": { "@id": "https://www.johnfinnerty.co.nz/#website" },
+            "about": { "@id": "https://www.johnfinnerty.co.nz/#john-finnerty" },
+            "mainEntity": { "@id": "https://www.johnfinnerty.co.nz/public-build-note-generator.html#app" },
+            "breadcrumb": { "@id": "https://www.johnfinnerty.co.nz/public-build-note-generator.html#breadcrumb" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://www.johnfinnerty.co.nz/public-build-note-generator.html#app",
+            "name": "Public Build Note Generator",
+            "url": "https://www.johnfinnerty.co.nz/public-build-note-generator.html",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "A cautious build note generator for turning small project changes into clear public notes with evidence, review, AI assistance, and limits."
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://www.johnfinnerty.co.nz/public-build-note-generator.html#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.johnfinnerty.co.nz/" },
+              { "@type": "ListItem", "position": 2, "name": "Labs", "item": "https://www.johnfinnerty.co.nz/labs.html" },
+              { "@type": "ListItem", "position": 3, "name": "Public Build Note Generator", "item": "https://www.johnfinnerty.co.nz/public-build-note-generator.html" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #f6f7f4;
+        --surface: #ffffff;
+        --ink: #17312d;
+        --text: #334946;
+        --muted: #667572;
+        --line: #d8e1dd;
+        --accent: #0b6b5a;
+        --blue: #245f9d;
+        --amber: #8a6200;
+        --soft: #e8f4f0;
+        --blue-soft: #ecf4ff;
+        --amber-soft: #fff5d8;
+        --shadow: 0 16px 42px rgba(31, 55, 50, 0.08);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color-scheme: light;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        overflow-x: hidden;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+
+      a {
+        color: var(--blue);
+        font-weight: 760;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      .shell {
+        width: calc(100% - 32px);
+        max-width: 1220px;
+        margin: 0 auto;
+      }
+
+      header {
+        border-bottom: 1px solid var(--line);
+        background: rgba(246, 247, 244, 0.96);
+      }
+
+      .nav {
+        display: flex;
+        min-height: 64px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-weight: 850;
+      }
+
+      .brand-logo {
+        display: block;
+        width: auto;
+        height: clamp(46px, 5vw, 60px);
+        max-width: clamp(96px, 12vw, 126px);
+        border-radius: 7px;
+        object-fit: contain;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        color: var(--accent);
+        box-shadow: 0 8px 22px rgba(31, 55, 50, 0.08);
+        font-size: 0.82rem;
+        font-weight: 900;
+      }
+
+      .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px;
+        font-size: 0.92rem;
+      }
+
+      .nav-links a {
+        color: #5c6d68;
+        font-weight: 760;
+        white-space: nowrap;
+      }
+
+      .nav-links a[href*="quote-workflow"] {
+        border: 1px solid rgba(47, 193, 141, 0.3);
+        border-radius: 8px;
+        padding: 8px 13px;
+        background: rgba(31, 122, 92, 0.88);
+        color: #fff;
+      }
+
+      .phone-link {
+        color: #65746f;
+        font-weight: 760;
+      }
+
+      .nav-links a[aria-current="page"],
+      .nav-links a.is-active {
+        color: var(--accent);
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 7px;
+      }
+
+      main {
+        padding: 34px 0 46px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.18fr) minmax(290px, 0.82fr);
+        gap: 22px;
+        align-items: end;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--accent);
+        font-size: 0.76rem;
+        font-weight: 850;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        color: var(--ink);
+        font-size: clamp(2.2rem, 3.4vw, 3.2rem);
+        line-height: 1.05;
+      }
+
+      .lead {
+        margin: 14px 0 0;
+        max-width: 62ch;
+        color: var(--muted);
+      }
+
+      .status-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .chip {
+        display: inline-flex;
+        min-height: 32px;
+        align-items: center;
+        border-radius: 999px;
+        padding: 6px 12px;
+        background: var(--soft);
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 850;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .chip.blue {
+        background: var(--blue-soft);
+        color: var(--blue);
+      }
+
+      .chip.warn {
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+
+      .hero-card {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card h2 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 1rem;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      .hero-card p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        gap: 22px;
+        margin-top: 24px;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 18px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .panel h2 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 1.05rem;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      .panel p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      label {
+        display: block;
+        margin-top: 14px;
+        color: var(--ink);
+        font-weight: 800;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        margin-top: 8px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 11px 12px;
+        line-height: 1.45;
+        resize: vertical;
+        overflow-wrap: anywhere;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: 3px solid rgba(11, 107, 90, 0.25);
+        outline-offset: 2px;
+      }
+
+      textarea {
+        min-height: 120px;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 14px;
+        margin-top: 14px;
+      }
+
+      .check-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .check-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        border: 1px solid rgba(216, 225, 221, 0.85);
+        border-radius: 12px;
+        padding: 10px 12px;
+        background: rgba(246, 247, 244, 0.55);
+      }
+
+      .check-row input {
+        width: auto;
+        margin: 2px 0 0;
+      }
+
+      .check-row span {
+        display: block;
+        max-width: 34ch;
+      }
+
+      .score {
+        margin-top: 14px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+        background: rgba(232, 244, 240, 0.45);
+      }
+
+      .score h3 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 0.95rem;
+      }
+
+      .bar {
+        height: 10px;
+        margin-top: 10px;
+        border-radius: 999px;
+        background: rgba(216, 225, 221, 0.75);
+        overflow: hidden;
+      }
+
+      .bar span {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, rgba(11, 107, 90, 0.85), rgba(36, 95, 157, 0.85), rgba(138, 98, 0, 0.85));
+      }
+
+      .score p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      button {
+        border: 1px solid transparent;
+        border-radius: 10px;
+        padding: 11px 13px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 850;
+        cursor: pointer;
+      }
+
+      button.secondary {
+        border-color: var(--line);
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      button:hover {
+        filter: brightness(0.98);
+      }
+
+      .copy-status {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .preview h2 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 1.15rem;
+      }
+
+      .note-section {
+        margin-top: 18px;
+        border-top: 1px solid rgba(216, 225, 221, 0.9);
+        padding-top: 16px;
+      }
+
+      .note-section h3 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 0.98rem;
+      }
+
+      .note-section p {
+        margin: 10px 0 0;
+        color: var(--muted);
+      }
+
+      .list {
+        margin: 10px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+      }
+
+      .guardrail {
+        margin-top: 18px;
+        border: 1px solid rgba(138, 98, 0, 0.28);
+        border-radius: 14px;
+        padding: 14px;
+        background: rgba(255, 245, 216, 0.8);
+      }
+
+      .guardrail h3 {
+        margin: 0;
+        color: #5c3f00;
+        font-size: 0.95rem;
+      }
+
+      .guardrail p {
+        margin: 10px 0 0;
+        color: rgba(92, 63, 0, 0.85);
+        font-size: 0.92rem;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 26px 0;
+        margin-top: 42px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .check-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .shell {
+          width: calc(100% - 48px);
+        }
+
+        .nav-links {
+          gap: 10px;
+          font-size: 0.88rem;
+        }
+
+        .check-row {
+          font-size: 0.84rem;
+        }
+
+        .lead {
+          font-size: 0.98rem;
+        }
+
+        .check-row span {
+          max-width: 30ch;
+        }
+
+        textarea {
+          font-size: 0.84rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="brand" href="https://www.johnfinnerty.co.nz/public-build-note-generator.html" aria-label="Open the live Public Build Note Generator">
+          <span class="brand-mark" aria-hidden="true">JF</span>
+          <span>Public Build Note Generator</span>
+        </a>
+        <nav class="nav-links" aria-label="Project links">
+          <a href="https://www.johnfinnerty.co.nz/public-build-note-generator.html" aria-current="page">Live version</a>
+          <a href="https://www.johnfinnerty.co.nz/projects.html">Project notes</a>
+          <a href="https://finnerty.me/">Portfolio</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <noscript>
+        <div class="shell">
+          <p class="guardrail">This client-side generator needs JavaScript to create the preview and Markdown output. The source remains readable without it.</p>
+        </div>
+      </noscript>
+      <div class="shell">
+        <section class="hero" aria-labelledby="title">
+          <div>
+            <p class="eyebrow">Tool</p>
+            <h1 id="title">Public build note generator</h1>
+            <p class="lead">
+              Turn a small change into a calm public note: what changed, why it matters, evidence checked, human review,
+              AI assistance, and what the note does not claim.
+            </p>
+            <div class="status-strip" aria-label="Tool labels">
+              <span class="chip">changelog helper</span>
+              <span class="chip blue">markdown export</span>
+              <span class="chip warn">human review required</span>
+            </div>
+          </div>
+          <aside class="hero-card" aria-label="Usage note">
+            <h2>Status</h2>
+            <p><strong>Small open-source browser utility.</strong> It has no dependencies, analytics, storage, account access, or network requests. Your text stays in this page.</p>
+            <p style="margin-top:12px;">The output is a draft. Review every note before publishing it anywhere.</p>
+          </aside>
+        </section>
+
+        <section class="grid" aria-label="Generator">
+          <article class="panel" aria-label="Inputs">
+            <h2>Inputs</h2>
+            <p>Keep it specific. Avoid claims about adoption, success, or completion unless you have evidence and plan to publish it.</p>
+
+            <label for="assetName">Asset or project</label>
+            <input id="assetName" type="text" placeholder="Example: NZ Change Map">
+
+            <div class="two-col">
+              <div>
+                <label for="changeType">Change type</label>
+                <select id="changeType">
+                  <option>bug fix</option>
+                  <option>content update</option>
+                  <option>refactor</option>
+                  <option>performance</option>
+                  <option>deployment</option>
+                  <option>documentation</option>
+                  <option>design polish</option>
+                  <option>schema/SEO</option>
+                  <option>adoption draft</option>
+                </select>
+              </div>
+              <div>
+                <label for="destination">Public destination</label>
+                <select id="destination">
+                  <option>changelog entry</option>
+                  <option>README note</option>
+                  <option>project page update</option>
+                  <option>blog draft seed</option>
+                  <option>Medium draft seed</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="changed">What changed</label>
+            <textarea id="changed" placeholder="Write the specific change in plain language."></textarea>
+
+            <label for="matters">Why it matters</label>
+            <textarea id="matters" placeholder="Explain the practical impact without over-claiming."></textarea>
+
+            <div class="score" aria-label="Quality meter">
+              <h3 id="scoreTitle">Build note quality: 0/100</h3>
+              <div class="bar" aria-hidden="true"><span id="scoreBar"></span></div>
+              <p id="scoreText">Add evidence and review details before public use.</p>
+            </div>
+
+            <div class="actions" aria-label="Generator actions">
+              <button class="secondary" id="resetExample" type="button">Load example</button>
+              <button id="copyMarkdown" type="button">Copy Markdown</button>
+            </div>
+            <p class="copy-status" id="copyStatus" aria-live="polite">Markdown export is generated below.</p>
+          </article>
+
+          <aside class="panel preview" aria-label="Preview">
+            <h2>Preview</h2>
+            <p>This preview is a readability check. The Markdown export is the copy/paste artifact.</p>
+            <div id="notePreview" style="margin-top:16px;"></div>
+            <div class="guardrail" aria-label="Guardrails">
+              <h3>What this does not claim</h3>
+              <p>
+                This note does not prove the project is complete, production-ready, externally reviewed, adopted, or successful.
+                It is a public-safe summary of a specific change and should be reviewed before publication.
+              </p>
+            </div>
+            <label for="markdown" style="margin-top:18px;">Markdown export</label>
+            <textarea id="markdown" readonly></textarea>
+          </aside>
+        </section>
+
+        <section class="panel" style="margin-top:22px;" aria-label="Checklists">
+          <h2>Checklists</h2>
+          <p>Select what you actually checked. Over time, this builds better habits and reduces vague "trust me" updates.</p>
+
+          <div class="grid" style="margin-top: 14px;">
+            <div>
+              <h2 style="font-size:1rem;">Evidence checked</h2>
+              <div id="evidenceChecks" class="check-grid" aria-label="Evidence checked options"></div>
+            </div>
+            <div>
+              <h2 style="font-size:1rem;">Human review</h2>
+              <div id="reviewChecks" class="check-grid" aria-label="Human review options"></div>
+            </div>
+          </div>
+          <div style="margin-top:18px;">
+            <h2 style="font-size:1rem;">AI assistance</h2>
+            <div id="aiChecks" class="check-grid" aria-label="AI assistance options"></div>
+          </div>
+        </section>
+
+        <section class="panel" style="margin-top:22px;" aria-labelledby="related-work-title">
+          <h2 id="related-work-title">Related public-proof routes</h2>
+          <p>
+            Use these pages when a build note needs to become a project update, launch check, SEO audit, or public proof loop.
+          </p>
+          <div class="grid" style="margin-top:14px;">
+            <div>
+              <h2 style="font-size:1rem;"><a href="https://www.johnfinnerty.co.nz/tools.html">Tools hub</a></h2>
+              <p>Owned tools and checklists for launch notes, maintenance, local profiles, and practical handover work.</p>
+
+              <h2 style="font-size:1rem; margin-top:16px;"><a href="https://www.johnfinnerty.co.nz/blog/topic-source-archive-project-proof.html">Public source archive SEO and proof</a></h2>
+              <p>Reading path for repository metadata, live project pages, canonical URLs, schema, and project-proof links.</p>
+
+              <h2 style="font-size:1rem; margin-top:16px;"><a href="https://www.johnfinnerty.co.nz/projects.html">Projects hub</a></h2>
+              <p>Maintained project notes and case studies where public build notes can support careful project evidence.</p>
+            </div>
+            <div>
+              <h2 style="font-size:1rem;"><a href="https://www.johnfinnerty.co.nz/blog/technical-seo-audit-checklist-nz.html">Technical SEO audit checklist</a></h2>
+              <p>Canonical, sitemap, JSON-LD, internal-link, title, and Search Console checks before a note describes SEO work.</p>
+
+              <h2 style="font-size:1rem; margin-top:16px;"><a href="https://www.johnfinnerty.co.nz/tools/local-website-launch-checklist/">Local website launch checklist</a></h2>
+              <p>Preflight and post-launch checks for small public pages, project sites, forms, redirects, analytics, and rollback notes.</p>
+
+              <h2 style="font-size:1rem; margin-top:16px;"><a href="https://www.johnfinnerty.co.nz/blog/source-archive-project-seo-checklist.html">Public source archive SEO checklist</a></h2>
+              <p>Checklist for README links, homepage metadata, screenshots, schema, and repository-to-live-site proof.</p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="shell">
+          <div>Built by John Finnerty in Christchurch, New Zealand.</div>
+          <div style="margin-top:10px;">
+            <a href="https://www.johnfinnerty.co.nz/public-build-note-generator.html">Live tool</a>
+            &nbsp;|&nbsp;
+            <a href="https://www.johnfinnerty.co.nz/about-john-finnerty.html">About John</a>
+            &nbsp;|&nbsp;
+            <a href="https://finnerty.me/">Portfolio</a>
+            &nbsp;|&nbsp;
+            <a href="https://www.johnfinnerty.co.nz/privacy.html">Privacy</a>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <script>
+      const groups = {
+        evidenceChecks: [
+          ["Live page renders as expected", "Live page renders as expected"],
+          ["HTTP status check (200/404/redirects)", "HTTP status check (200/404/redirects)"],
+          ["HTML title + canonical checked", "HTML title + canonical checked"],
+          ["JSON-LD validates (no parse errors)", "JSON-LD validates (no parse errors)"],
+          ["Internal links verified", "Internal links verified"],
+          ["Sitemap updated (if needed)", "Sitemap updated (if needed)"],
+          ["Screenshot captured (dated)", "Screenshot captured (dated)"],
+          ["Repo validators run", "Repo validators run"],
+          ["Security check (no secrets added)", "Security check (no secrets added)"],
+          ["Accessibility sanity check", "Accessibility sanity check"],
+          ["Mobile layout check (no overflow)", "Mobile layout check (no overflow)"],
+          ["Rollback plan recorded", "Rollback plan recorded"]
+        ],
+        reviewChecks: [
+          ["Spellcheck / grammar pass", "Spellcheck / grammar pass"],
+          ["Claims limited to visible evidence", "Claims limited to visible evidence"],
+          ["No production-ready language without proof", "No production-ready language without proof"],
+          ["No adoption/user-count claims without proof", "No adoption/user-count claims without proof"],
+          ["No client names or private details", "No client names or private details"],
+          ["No credentials, tokens, or MFA details", "No credentials, tokens, or MFA details"],
+          ["Links point to owned sources where possible", "Links point to owned sources where possible"],
+          ["Tone is calm and factual", "Tone is calm and factual"],
+          ["Status words match reality", "Status words match reality"],
+          ["Human review before publication", "Human review before publication"],
+          ["Peer review (optional)", "Peer review (optional)"],
+          ["Legal/privacy sensitivity check", "Legal/privacy sensitivity check"]
+        ],
+        aiChecks: [
+          ["No AI assistance worth noting", "No AI assistance worth noting"],
+          ["Outline/structure suggestions", "Outline/structure suggestions"],
+          ["Rewrite for clarity", "Rewrite for clarity"],
+          ["Headline/title suggestions", "Headline/title suggestions"],
+          ["Checklist/QA suggestions", "Checklist/QA suggestions"],
+          ["Schema/metadata draft", "Schema/metadata draft"]
+        ]
+      };
+
+      const defaults = {
+        evidenceChecks: [
+          "Live page renders as expected",
+          "HTTP status check (200/404/redirects)",
+          "HTML title + canonical checked",
+          "Internal links verified",
+          "Repo validators run",
+          "Security check (no secrets added)"
+        ],
+        reviewChecks: [
+          "Claims limited to visible evidence",
+          "Tone is calm and factual",
+          "Status words match reality",
+          "Human review before publication"
+        ],
+        aiChecks: [
+          "No AI assistance worth noting"
+        ]
+      };
+
+      function escapeHtml(text) {
+        return String(text || "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll("\"", "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function escapeMarkdownHtml(text) {
+        return String(text || "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;");
+      }
+
+      function listHtml(items) {
+        if (!items.length) return `<p class="muted">None selected yet.</p>`;
+        return `<ul class="list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+      }
+
+      function listMd(items) {
+        if (!items.length) return "- None selected yet.";
+        return items.map((item) => `- ${item}`).join("\n");
+      }
+
+      function selectedLabels(groupId) {
+        return Array.from(document.querySelectorAll(`#${groupId} input:checked`)).map((input) => input.value);
+      }
+
+      function renderGroup(groupId) {
+        const root = document.querySelector(`#${groupId}`);
+        root.innerHTML = groups[groupId]
+          .map(([value, label]) => {
+            const checked = defaults[groupId].includes(value) ? "checked" : "";
+            return `
+              <label class="check-row">
+                <input type="checkbox" value="${escapeHtml(value)}" ${checked}>
+                <span>${escapeHtml(label)}</span>
+              </label>
+            `;
+          })
+          .join("");
+      }
+
+      const fields = [
+        document.querySelector("#assetName"),
+        document.querySelector("#changeType"),
+        document.querySelector("#destination"),
+        document.querySelector("#changed"),
+        document.querySelector("#matters")
+      ];
+
+      function score(evidence, review, ai) {
+        const evidenceScore = Math.min(5, evidence.length) * 6;
+        const reviewScore = Math.min(5, review.length) * 6;
+        const aiScore = Math.min(5, ai.filter((item) => item !== "No AI assistance worth noting").length);
+        const assetScore = document.querySelector("#assetName").value.trim().length > 2 ? 5 : 0;
+        const changedScore = document.querySelector("#changed").value.trim().length > 30 ? 17 : 0;
+        const mattersScore = document.querySelector("#matters").value.trim().length > 30 ? 18 : 0;
+        return Math.min(100, evidenceScore + reviewScore + aiScore + assetScore + changedScore + mattersScore);
+      }
+
+      function noteMarkdown(evidence, review, ai, noteScore) {
+        const asset = escapeMarkdownHtml(document.querySelector("#assetName").value.trim() || "Untitled asset");
+        const changed = escapeMarkdownHtml(document.querySelector("#changed").value.trim() || "Change not recorded yet.");
+        const matters = escapeMarkdownHtml(document.querySelector("#matters").value.trim() || "Reason not recorded yet.");
+        return `## ${asset}: public build note
+
+**Change type:** ${document.querySelector("#changeType").value}
+**Public destination:** ${document.querySelector("#destination").value}
+**Review score:** ${noteScore}/100
+
+### What changed
+
+${changed}
+
+### Why it matters
+
+${matters}
+
+### Evidence checked
+
+${listMd(evidence)}
+
+### Human review
+
+${listMd(review)}
+
+### AI assistance
+
+${listMd(ai)}
+
+### Limits
+
+This note does not prove the project is complete, production-ready, externally reviewed, adopted, or successful. It is a public-safe summary of a specific change and should be reviewed before publication.`;
+      }
+
+      function render() {
+        const evidence = selectedLabels("evidenceChecks");
+        const review = selectedLabels("reviewChecks");
+        const ai = selectedLabels("aiChecks");
+        const noteScore = score(evidence, review, ai);
+        const asset = document.querySelector("#assetName").value.trim() || "Untitled asset";
+        const scoreText = noteScore >= 82
+          ? "Strong note: it includes evidence, review, limits, and a clear reason for the change."
+          : noteScore >= 60
+            ? "Usable draft: add another source, review, or limit before publication."
+            : "Thin draft: add evidence and review details before public use.";
+
+        document.querySelector("#scoreTitle").textContent = `Build note quality: ${noteScore}/100`;
+        document.querySelector("#scoreBar").style.width = `${noteScore}%`;
+        document.querySelector("#scoreText").textContent = scoreText;
+        document.querySelector("#notePreview").innerHTML = `
+          <h2>${escapeHtml(asset)}: public build note</h2>
+          <div class="status-strip" aria-label="Build note labels">
+            <span class="chip">${escapeHtml(document.querySelector("#changeType").value)}</span>
+            <span class="chip blue">${escapeHtml(document.querySelector("#destination").value)}</span>
+            <span class="chip warn">review before publication</span>
+          </div>
+          <section class="note-section">
+            <h3>What changed</h3>
+            <p>${escapeHtml(document.querySelector("#changed").value.trim() || "Change not recorded yet.")}</p>
+          </section>
+          <section class="note-section">
+            <h3>Why it matters</h3>
+            <p>${escapeHtml(document.querySelector("#matters").value.trim() || "Reason not recorded yet.")}</p>
+          </section>
+          <section class="note-section">
+            <h3>Evidence checked</h3>
+            ${listHtml(evidence)}
+          </section>
+          <section class="note-section">
+            <h3>Human review</h3>
+            ${listHtml(review)}
+          </section>
+          <section class="note-section">
+            <h3>AI assistance</h3>
+            ${listHtml(ai)}
+          </section>
+        `;
+        document.querySelector("#markdown").value = noteMarkdown(evidence, review, ai, noteScore);
+      }
+
+      function resetExample() {
+        document.querySelector("#assetName").value = "Example website";
+        document.querySelector("#changeType").value = "documentation";
+        document.querySelector("#destination").value = "changelog entry";
+        document.querySelector("#changed").value = "Added a short deployment checklist, clarified the current project status, and recorded the validation steps used before publication.";
+        document.querySelector("#matters").value = "The update gives future maintainers a clearer handover and makes the public project note easier to verify without overstating the result.";
+        Object.keys(groups).forEach((id) => {
+          document.querySelectorAll(`#${id} input`).forEach((input) => {
+            input.checked = defaults[id].includes(input.value);
+          });
+        });
+        render();
+      }
+
+      Object.keys(groups).forEach(renderGroup);
+      fields.forEach((field) => {
+        field.addEventListener("input", render);
+        field.addEventListener("change", render);
+      });
+      document.querySelector("#resetExample").addEventListener("click", resetExample);
+      document.querySelector("#copyMarkdown").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(document.querySelector("#markdown").value);
+          document.querySelector("#copyStatus").textContent = "Markdown copied. Review it before publication.";
+        } catch (error) {
+          const markdown = document.querySelector("#markdown");
+          markdown.focus();
+          markdown.select();
+          document.querySelector("#copyStatus").textContent = "Clipboard access is unavailable. The Markdown has been selected for manual copying.";
+        }
+      });
+      render();
+    </script>
+</body>
+</html>
