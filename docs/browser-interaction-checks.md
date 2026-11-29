@@ -2,7 +2,7 @@
 
 By John Finnerty
 
-A screenshot can show how a page looked at one size. A short interaction check gives you something more specific to put in a build note. Record the page or build, browser version, viewport in CSS pixels and date. Use one result for each observation: **Pass**, **Issue**, **Blocked** or **Not run**.
+A screenshot can show a menu open. To find out what happens when you close it with the keyboard, you have to try it. Write down the page or build, browser version, viewport in CSS pixels and date. Mark each check **Pass**, **Issue**, **Blocked** or **Not run**.
 
 ## Keyboard focus and operation
 
@@ -14,7 +14,7 @@ Use a test fixture or a staging environment. Try the simplest missing or invalid
 
 ## Narrow viewport
 
-Pick a reproducible width, such as 320 CSS pixels. Open the real menu, follow the main call to action and try one long label or table row. Watch for horizontal scrolling of the page and controls that become unreachable. If a table intentionally scrolls within its own region, record whether that region can be reached and operated.
+Pick a reproducible width, such as 320 CSS pixels. Open the real menu, use the main button or link and try one long label or table row. Watch for horizontal scrolling of the page and controls that become unreachable. If a table intentionally scrolls within its own region, record whether that region can be reached and operated.
 
 ## Reduced motion
 
@@ -37,6 +37,6 @@ Date
 | Reduced motion | | | Not run | |
 ```
 
-**Fictional observation.** At 320 CSS pixels in Chrome, the navigation opened by keyboard and the close button returned focus to the trigger. One long button label wrapped and remained reachable. Form recovery and reduced motion were untested. A build note can report those two observations with the environment and leave the pending checks visible.
+**Fictional example.** In Chrome at 320 CSS pixels, I opened the menu by keyboard. Focus returned to the menu button when I closed it. A long button label wrapped and I could still reach the button. I left form recovery and reduced motion marked **Not run**.
 
 Add the result you actually observed to the [Public Build Note Generator](https://www.johnfinnerty.co.nz/public-build-note-generator.html). For examples of how to distinguish a simulation, an estimate and a scoped result, see the [prototype evidence guide](https://finnerty.me/projects/evidence-patterns.html).
