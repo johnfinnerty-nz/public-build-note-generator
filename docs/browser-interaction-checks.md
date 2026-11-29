@@ -40,3 +40,7 @@ Date
 **Fictional example.** In Chrome at 320 CSS pixels, I opened the menu by keyboard. Focus returned to the menu button when I closed it. A long button label wrapped and I could still reach the button. I left form recovery and reduced motion marked **Not run**.
 
 Add the result you actually observed to the [Public Build Note Generator](https://www.johnfinnerty.co.nz/public-build-note-generator.html). For examples of how to distinguish a simulation, an estimate and a scoped result, see the [prototype evidence guide](https://finnerty.me/projects/evidence-patterns.html).
+
+## Try the examples locally
+
+Open [the QA kit source](../examples/interaction-qa-kit.html), choose **Download raw file** and open the saved HTML file in your browser. Try the marked focus and form examples, record your observations and download the Markdown report.
