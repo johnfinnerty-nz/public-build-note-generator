@@ -55,7 +55,7 @@
     .status-key { display:flex; flex-wrap:wrap; gap:.5rem 1rem; color:var(--muted); font-size:.92rem; }
     .small { color:var(--muted); font-size:.92rem; }
     .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-    .output { min-height:3rem; padding:.7rem; background:#f4f7f7; border-radius:.4rem; overflow-wrap:anywhere; }
+    .output { min-height:3rem; max-width:100%; padding:.7rem; background:#f4f7f7; border-radius:.4rem; white-space:pre-wrap; overflow-wrap:anywhere; overflow:auto; }
     footer { padding:1.5rem 0; color:var(--muted); border-top:1px solid var(--line); font-size:.92rem; }
     @media(max-width:680px) { .grid { grid-template-columns:1fr; } section,.panel { padding:1rem; } header { padding-top:2rem; } }
   </style>
@@ -126,7 +126,7 @@
 
   <details class="panel"><summary><strong>Method limits and reuse</strong></summary><p>These checks cover the page, build, browser and viewport you record. A full accessibility audit needs additional checks.</p><p>Reuse and adapt this file under the repository's MIT licence. Its footer records the author and revision.</p></details>
 </main>
-<footer><div class="wrap">Small-Site Interaction QA Kit · John Finnerty · Revision 2 · 29 November 2026</div></footer>
+<footer><div class="wrap">Small-Site Interaction QA Kit · John Finnerty · Revision 3 · 29 November 2026</div></footer>
 <script>
 (() => {
   const form = document.querySelector('#demo-form');
@@ -163,7 +163,7 @@
       '| Check | Result | Evidence or notes |', '| --- | --- | --- |', ...rows, '',
       '## Limits', '',
       'These results apply to the page, build, browser and viewport listed above on the date recorded. Use Not run for checks you skipped and Blocked for checks you could not finish.', '',
-      'Kit attribution: John Finnerty, Small-Site Interaction QA Kit, revision 2.'
+      'Kit attribution: John Finnerty, Small-Site Interaction QA Kit, revision 3.'
     ].join('\n');
   };
   const preview = document.querySelector('#report-output');
