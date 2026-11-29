@@ -21,6 +21,10 @@ It then creates a readable preview and a Markdown version for a changelog, READM
 
 Use [four browser checks](docs/browser-interaction-checks.md) to document keyboard focus, form recovery, narrow layouts and reduced motion before writing a build note. The worksheet includes a reusable Markdown observation table.
 
+## Local interaction examples
+
+Open [the QA kit source](examples/interaction-qa-kit.html) and choose **Download raw file**. Open the saved HTML file in your browser to try keyboard focus, form recovery, narrow layouts and reduced motion, then download your own Markdown observation report. The hidden-focus button and the form's missing field association are deliberate examples you can test. Each run stays in the open page.
+
 ## Screenshot
 
 ![Public Build Note Generator interface](docs/public-build-note-generator.png)
@@ -72,6 +76,8 @@ node tools/check.mjs
 
 ```text
 .
+|-- examples/
+|   `-- interaction-qa-kit.html
 |-- docs/
 |   |-- browser-interaction-checks.md
 |   `-- public-build-note-generator.png
