@@ -73,6 +73,7 @@ node tools/check.mjs
 ```text
 .
 |-- docs/
+|   |-- browser-interaction-checks.md
 |   `-- public-build-note-generator.png
 |-- tools/
 |   `-- check.mjs
