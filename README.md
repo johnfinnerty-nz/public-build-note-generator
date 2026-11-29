@@ -17,6 +17,10 @@ It then creates a readable preview and a Markdown version for a changelog, READM
 
 [Use the Public Build Note Generator](https://www.johnfinnerty.co.nz/public-build-note-generator.html)
 
+## Browser verification worksheet
+
+Use [four browser checks](docs/browser-interaction-checks.md) to document keyboard focus, form recovery, narrow layouts and reduced motion before writing a build note. The worksheet includes a reusable Markdown observation table.
+
 ## Screenshot
 
 ![Public Build Note Generator interface](docs/public-build-note-generator.png)
