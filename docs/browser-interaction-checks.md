@@ -12,6 +12,8 @@ Starting at the top, use Tab and Shift+Tab to move through links and controls. C
 
 Use a test fixture or a staging environment. Try the simplest missing or invalid value, note how the message identifies the field and confirm you can correct it. For a keyboard run, record whether you can reach the field and submit again. If you have not used a screen reader, keep the claim to what you observed in the browser.
 
+In the [keyboard form example](https://finnerty.me/projects/keyboard-form-recovery.html), press Enter in the first field. Then reset the example, tab to Check booking and press Space. Compare where focus lands and how many errors are linked to their fields.
+
 ## Narrow viewport
 
 Pick a reproducible width, such as 320 CSS pixels. Open the real menu, use the main button or link and try one long label or table row. Watch for horizontal scrolling of the page and controls that become unreachable. If a table intentionally scrolls within its own region, record whether that region can be reached and operated.
