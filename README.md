@@ -21,6 +21,12 @@ It then creates a readable preview and a Markdown version for a changelog, READM
 
 Use [four browser checks](docs/browser-interaction-checks.md) to document keyboard focus, form recovery, narrow layouts and reduced motion before writing a build note. The worksheet includes a reusable Markdown observation table.
 
+## Compare two runs
+
+[Compare browser test runs](https://johnfinnerty-nz.github.io/public-build-note-generator/) in the browser. Enter the results for both runs, open two Markdown reports from the QA kit or try the fictional example. You can save the comparison as Markdown for a build note.
+
+Use the same page label, browser version and viewport for both runs. If any of those differ or are missing, the tool shows the two results side by side and leaves the change totals out. Your entries stay in the tab until you export them. The [comparison source](https://github.com/johnfinnerty-nz/public-build-note-generator/tree/browser-checks) is on its own branch.
+
 ## Local interaction examples
 
 Open [the QA kit source](examples/interaction-qa-kit.html) and choose **Download raw file**. Open the saved HTML file in your browser to try keyboard focus, form recovery, narrow layouts and reduced motion, then download your own Markdown observation report. The hidden-focus button and the form's missing field association are deliberate examples you can test. Each run stays in the open page.
