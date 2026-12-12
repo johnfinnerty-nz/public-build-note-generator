@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>What a pass count misses | 65,536 browser test cases by John Finnerty</title>
+<meta name="author" content="John Finnerty">
+<meta name="description" content="65,536 synthetic before-and-after pairs for four labelled browser checks. Each row gives the expected pass counts, paired coverage, recoveries, new issues and unresolved issues.">
+<link rel="canonical" href="https://johnfinnerty-nz.github.io/public-build-note-generator/test-cases/">
+<meta property="og:title" content="What a pass count misses | John Finnerty">
+<meta property="og:description" content="65,536 synthetic before-and-after pairs for four labelled browser checks. Each row gives the expected pass counts, paired coverage, recoveries, new issues and unresolved issues.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://johnfinnerty-nz.github.io/public-build-note-generator/test-cases/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="cases.css">
+<script src="picker.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "@id": "https://johnfinnerty-nz.github.io/public-build-note-generator/test-cases/#data",
+  "url": "https://johnfinnerty-nz.github.io/public-build-note-generator/test-cases/",
+  "name": "Browser test comparison cases, version 1",
+  "description": "65,536 synthetic before-and-after pairs for four labelled browser checks. Each row gives the expected pass counts, paired coverage, recoveries, new issues and unresolved issues.",
+  "creator": {
+    "@type": "Person",
+    "name": "John Finnerty",
+    "url": "https://www.johnfinnerty.co.nz/about-john-finnerty.html"
+  },
+  "version": "1.0",
+  "datePublished": "2026-12-12",
+  "isAccessibleForFree": true,
+  "inLanguage": "en-NZ",
+  "variableMeasured": [
+    "Pass counts",
+    "Checks completed in both runs",
+    "Issue to Pass transitions",
+    "Pass to Issue transitions",
+    "Issue to Blocked or Not run transitions"
+  ],
+  "measurementTechnique": "Exhaustive enumeration of all four statuses on four ordered checks across two runs",
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://johnfinnerty-nz.github.io/public-build-note-generator/test-cases/browser-checks-v1.csv",
+      "contentSize": "2031718 bytes"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to the test cases</a>
+<header><div class="wrap bar">
+<a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Build notes</a>
+<nav aria-label="Test data"><a href="../walkthrough/">Watch the example</a><a href="../">Compare runs</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<div class="label">Browser test comparison cases · Version 1</div>
+<h1>What a pass count misses</h1>
+<p class="by">By <a href="https://www.johnfinnerty.co.nz/about-john-finnerty.html">John Finnerty</a> · Christchurch, New Zealand · <time datetime="2026-12-12">12 December 2026</time></p>
+<div class="focus">
+  <div>
+    <p>Close the menu and keyboard focus comes back to the right button. Make the window narrower and the whole page slides sideways. One problem fixed, another introduced. The pass count stays at two.</p>
+    <p>Of the <strong>21,286</strong> pairs with the same pass count, <strong>3,870</strong> have at least one check that went from Pass to Issue.</p>
+    <p>These are generated test cases. The counts tell you what’s possible under these rules. They can’t tell you how often it happens on real websites.</p>
+  </div>
+  <aside class="download" aria-label="Download test cases">
+    <a class="download-link" href="browser-checks-v1.csv" download>Download the CSV (2.03 MB)</a>
+    <p>65,536 rows · UTF-8 · Synthetic data</p>
+    <p><a href="https://github.com/johnfinnerty-nz/public-build-note-generator/tree/browser-checks/test-cases">Source and verification code</a></p>
+    <p>SHA-256 checksum</p>
+    <code>23e950099b9a626aa539ac08091e636ade294c26cacbdabd1c56fa66c9ac0e43</code>
+  </aside>
+</div>
+<section id="picker" aria-labelledby="picker-title" hidden>
+  <h2 id="picker-title">Find a case in the CSV</h2>
+  <p>Choose a starting example or change any result. Look up the case ID in the file to see the expected counts.</p>
+  <div class="tabs" role="group" aria-label="Starting examples">
+    <button type="button" data-case="16903">Two passes</button>
+    <button type="button" data-case="1547">Blocked retest</button>
+    <button type="button" data-case="16388">Four completed checks</button>
+    <button type="button" data-case="57295">Form recovery only</button>
+  </div>
+  <div class="body">
+    <table aria-label="Choose the result for each check"><thead><tr><th scope="col">Check</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody id="scenarios"></tbody></table>
+    <output class="result" aria-live="polite"><strong id="row-id"></strong><span class="nums" id="row-code"></span><span id="score"></span><strong id="change"></strong></output>
+  </div>
+</section>
+<article aria-labelledby="how-title">
+  <h2 id="how-title">Read a row</h2>
+  <p>Case <code>Q16903</code> is the <a href="../walkthrough/">fictional booking form in the video</a>. The earlier run is <code>IPPB</code> and the later one is <code>PPIN</code>. Read the four letters from left to right in this order.</p>
+  <ol><li>Keyboard focus went from Issue to Pass.</li><li>Form recovery passed twice.</li><li>Narrow layout went from Pass to Issue.</li><li>Reduced motion was blocked and then skipped. It still needs checking.</li></ol>
+  <p>For a recorded example, <a href="https://finnerty.me/projects/keyboard-form-recovery.html#retest">open the two Chrome reports</a>. They have the same status pattern as <code>Q57295</code>. That row is synthetic too. The measurements are in the reports.</p>
+</article>
+<article aria-labelledby="fields">
+  <h2 id="fields">CSV fields</h2>
+  <dl>
+    <dt><code>case_id</code></dt><dd>Q followed by a five-digit row number starting at zero. Keep the leading zeroes.</dd>
+    <dt><code>before</code> and <code>after</code></dt><dd>Four letters in the order above. P means Pass, I means Issue, B means Blocked and N means Not run.</dd>
+    <dt><code>passes_before</code> and <code>passes_after</code></dt><dd>Number of passes in each run. <code>equal_passes</code> is 1 for equal totals and 0 otherwise.</dd>
+    <dt><code>paired</code></dt><dd>Checks with either Pass or Issue on both sides. Blocked or skipped checks don’t count as completed.</dd>
+    <dt><code>now_passing</code> and <code>new_issues</code></dt><dd>Counts of direct Issue to Pass and Pass to Issue changes. A first observed issue after a skipped test doesn’t count as a newly failing check.</dd>
+    <dt><code>unresolved</code></dt><dd>Earlier issues now marked Blocked or Not run. An issue observed in both runs is outside this specific count.</dd>
+  </dl>
+</article>
+<article aria-labelledby="method">
+  <h2 id="method">Reproduce the numbers</h2>
+  <p>Each run has four checks with four possible results each. That gives 256 combinations. Pair each one with all 256 later combinations to get 65,536 rows. The script treats the page, browser and viewport as identical. It doesn’t model the notes, the root cause or the severity of a problem.</p>
+  <p>There’s a second way to check the totals. A check can keep its pass status in ten ways, lose a pass in three ways or gain one in three ways. For an unchanged total each loss needs a gain. Count zero, one and two matched losses and gains separately.</p>
+  <details><summary>Show the calculation</summary>
+    <p>Let s be the number of unchanged pass-status choices, d the ways to lose a pass and u the ways to gain one. Here unchanged means either both passed or neither passed.</p>
+    <p><code>E(s,d,u) = s⁴ + 12s²du + 6d²u²</code></p>
+    <p>There are 12 ways to choose one losing check and a different gaining check. With two of each, there are six ways to pick the losing pair.</p>
+    <p><code>E(10,3,3) = 21,286</code>. If Pass to Issue is excluded, each pass can still be lost to Blocked or Not run. That leaves <code>E(10,2,3) = 17,416</code>. Subtracting gives 3,870 pairs.</p>
+    <p>Among the equal-total pairs, 9,792 had an earlier issue followed by a blocked or skipped check. Of those, 1,296 also had a new issue on a different check. These groups overlap.</p>
+  </details>
+  <p>From a checkout of the <a href="https://github.com/johnfinnerty-nz/public-build-note-generator/tree/browser-checks/test-cases">browser-checks branch</a>, run <code>node test-cases/generate.mjs --check</code> with Node.js 24. The script regenerates the rows, checks the totals and compares paired, now passing and newly failing counts with the <a href="https://github.com/johnfinnerty-nz/public-build-note-generator/blob/893dcbdbd75d93c526f9a91a512b4f7fa1afa6ad/logic.js">comparison logic used for version 1</a>.</p>
+  <p class="by">Generated with an AI-assisted script. The test cases contain no visitor records. No outside browser, standards body or accessibility certification is implied.</p>
+</article>
+</main>
+<footer><div class="wrap bar"><span>John Finnerty · Browser test comparison cases</span><a href="https://github.com/johnfinnerty-nz/public-build-note-generator/blob/browser-checks/LICENSE">Project licence</a></div></footer>
+</body>
+</html>
