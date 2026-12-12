@@ -1,0 +1,32 @@
+body{background:#f6f7f3}
+main.wrap{padding:1.7rem 0 2.2rem}
+h1{font-size:clamp(2rem,4.3vw,3rem)}
+header .brand{color:white;text-decoration:none}
+.intro{margin:0 0 1.3rem}
+.intro .by{margin:.6rem 0 0}
+.intro small{font-weight:650;color:var(--green)}
+.player-grid{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(16rem,1fr);gap:1.15rem}
+figure{margin:0;min-width:0}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b302e;border-radius:.65rem}
+figcaption{display:flex;align-items:baseline;gap:.6rem 1.4rem;flex-wrap:wrap;font-size:.94rem;padding:.78rem .1rem;color:var(--muted)}
+figcaption a{font-weight:600}
+aside{border:1px solid var(--line);border-radius:.65rem;background:#fff;padding:.9rem 1.1rem;align-self:start}
+aside h2{margin:0 0 .55rem;font-size:1.15rem}
+aside ol{margin:0;padding:0;list-style:none}
+aside li{border-top:1px solid #e4eae5;font-size:.93rem}
+aside a{display:flex;align-items:center;gap:.8rem;min-height:44px;font-weight:600;text-decoration:none;padding:.52rem .1rem}
+aside a:hover{background:var(--paper);text-decoration:underline}
+aside a[aria-current]{color:var(--ink);background:#e7f4e5}
+aside span,dt time{font:650 .95rem var(--mono);color:var(--green)}
+.explain{max-width:70ch;color:var(--ink);font-size:1.13rem;margin:1rem 0}
+.try{display:inline-block;min-height:46px;font-size:.99rem;font-weight:650;color:#fff;background:var(--green);text-decoration:none;padding:.72rem 1.1rem;border-radius:.45rem}
+.try:hover{background:var(--ink)}
+.notes{margin-top:2.1rem;border-top:1px solid var(--line);padding-top:1.35rem}
+.notes h2{font-size:1.55rem}
+dl{margin:.6rem 0 0}
+.pair{display:grid;grid-template-columns:minmax(16rem,1fr) minmax(0,2fr);gap:1.8rem;border-bottom:1px solid var(--line);padding:1rem 0;scroll-margin-top:2rem}
+dt{font-weight:650}
+dt time{display:block;margin-bottom:.3rem}
+dd{margin:0;max-width:65ch;color:#354d47}
+@media(max-width:880px){.player-grid{grid-template-columns:1fr}.player-grid aside{grid-row:2}aside ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.25rem}}
+@media(max-width:630px){main.wrap{padding-top:1.15rem}.pair{grid-template-columns:1fr;gap:.5rem}dt time{display:inline;margin-right:.7rem}aside ol{grid-template-columns:1fr}aside{padding:.9rem}.intro{gap:.4rem}.intro .by{font-size:.89rem}.player-grid{gap:.35rem}nav{font-size:.85rem}figcaption{font-size:.9rem}.bar{gap:.6rem}.bar nav{gap:.8rem}}

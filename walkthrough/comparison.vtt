@@ -1,0 +1,59 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.500
+[Silent animation of a fictional form]
+
+00:00:02.500 --> 00:00:05.000
+Two builds. Two passes each.
+
+00:00:05.000 --> 00:00:07.850
+Keep the page and browser the same.
+
+00:00:07.850 --> 00:00:11.000
+Both runs use Firefox 132
+at 390 by 844 CSS pixels.
+
+00:00:11.000 --> 00:00:13.600
+Press Escape to close the menu.
+
+00:00:13.600 --> 00:00:16.750
+In Build 14 the focus outline disappears.
+
+00:00:16.750 --> 00:00:20.000
+In Build 15 it returns to the Menu button.
+
+00:00:20.000 --> 00:00:22.450
+Now scroll sideways.
+
+00:00:22.450 --> 00:00:26.250
+In Build 14 the table moves.
+The heading stays in place.
+
+00:00:26.250 --> 00:00:30.000
+In Build 15 the entire page moves.
+That’s a new layout issue.
+
+00:00:30.000 --> 00:00:33.100
+The form accepts a corrected entry
+in both builds.
+
+00:00:33.100 --> 00:00:37.000
+Reduced motion was blocked, then skipped.
+It still needs a test.
+
+00:00:37.000 --> 00:00:40.250
+Three checks ran both times.
+
+00:00:40.250 --> 00:00:43.000
+Focus improved. Layout got worse.
+
+00:00:43.000 --> 00:00:46.000
+Only form recovery passed twice.
+
+00:00:46.000 --> 00:00:49.000
+Choose “Try an example”
+in Compare browser test runs.
+
+00:00:49.000 --> 00:00:52.000
+Open the evidence and save
+both sets of results as Markdown.
