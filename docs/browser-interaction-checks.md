@@ -52,3 +52,7 @@ Open [the QA kit source](../examples/interaction-qa-kit.html), choose **Download
 Save one kit report before a change and another after it. Open both in [Compare browser test runs](https://johnfinnerty-nz.github.io/public-build-note-generator/). Keep the page label, browser version and viewport the same and put each revision in the build field.
 
 If you saw a problem yesterday and couldn’t run the check today, record **Issue** then **Blocked**. The problem still needs a retest. Read both notes before you describe a fix.
+
+### When the totals look the same
+
+If two checks passed in each run, did the same two pass? The [worked example and Python notebook](report-pairing.ipynb) show what the totals leave out. You can rerun the calculations without a model or an account.
