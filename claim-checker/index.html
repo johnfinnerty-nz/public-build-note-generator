@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Check a build note against two test reports | John Finnerty</title>
+  <meta name="description" content="Both builds passed two checks. Did the same checks pass? Compare eight pairs of sentences with the test notes for a fictional booking form.">
+  <meta name="author" content="John Finnerty">
+  <link rel="canonical" href="https://johnfinnerty-nz.github.io/public-build-note-generator/claim-checker/">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="claims.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Check a build note against two test reports",
+    "url": "https://johnfinnerty-nz.github.io/public-build-note-generator/claim-checker/",
+    "inLanguage": "en-NZ",
+    "author": {
+      "@type": "Person",
+      "name": "John Finnerty",
+      "url": "https://www.johnfinnerty.co.nz/about-john-finnerty.html"
+    },
+    "isPartOf": {"@type": "WebPage", "url": "https://johnfinnerty-nz.github.io/public-build-note-generator/"},
+    "isBasedOn": "https://github.com/johnfinnerty-nz/public-build-note-generator/blob/d8ad2b8a685e0d7477be09f9509aff918fa2e744/logic.js#L13-L17"
+  }
+  </script>
+  <script defer src="claims.js"></script>
+</head>
+<body>
+<a class="skip" href="#practice">Skip to the sentences</a>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Build notes</a>
+  <nav aria-label="Build notes"><a href="../">Compare runs</a><a href="../walkthrough/">Watch the example</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Check a build note against two test reports</h1>
+  <p class="by">By <a href="https://www.johnfinnerty.co.nz/about-john-finnerty.html">John Finnerty</a> · <time datetime="2026-12-13">13 December 2026</time></p>
+  <p class="lead">“Two checks passed” and “the same two checks passed” sound much the same. Only one of them is right for this booking form.</p>
+  <p>Check each sentence against the notes. Choose <strong>Supported</strong> if the notes back it up, <strong>Contradicted</strong> if they say otherwise or <strong>Untested</strong> if neither report gives you the result you’d need.</p>
+  <div id="practice" tabindex="-1">
+    <div id="tools" hidden>
+      <div id="numbers" role="group" aria-label="Go to a pair"></div>
+      <span id="count"></span>
+      <button type="button" id="mode" class="quiet">Show all pairs</button>
+    </div>
+    <p class="setup">Fictional booking form · Firefox 132 · 390 × 844 CSS pixels · 12 December 2026</p>
+    <section class="topic">
+      <div class="evidence">
+        <h2>Row 1 · Keyboard focus visibility</h2>
+        <div class="record"><p>Build 14 <strong data-result="Issue">Issue</strong></p><blockquote>Focus disappeared when I closed the menu.</blockquote></div>
+        <div class="record"><p>Build 15 <strong data-result="Pass">Pass</strong></p><blockquote>Focus returned to the menu button.</blockquote></div>
+      </div>
+      <div class="pairs">
+        <section class="pair">
+          <h3>Pair 1 of 8 · Closing the menu</h3>
+          <fieldset>
+            <legend>Focus returned to the menu button in Build 15.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Supported.</strong> The second note names the button that got focus.</p>
+            </details>
+          </fieldset>
+          <fieldset>
+            <legend>Focus still disappeared in Build 15.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Contradicted.</strong> That happened in Build 14. The next report says where focus went.</p>
+            </details>
+          </fieldset>
+        </section>
+        <section class="pair">
+          <h3>Pair 2 of 8 · Moving backwards</h3>
+          <fieldset>
+            <legend>In Build 15, Shift+Tab moved focus back to the previous control.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Untested.</strong> Closing a menu and tabbing backwards are separate checks. Neither report mentions Shift+Tab.</p>
+            </details>
+          </fieldset>
+          <fieldset>
+            <legend>The keyboard focus check went from Issue to Pass.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Supported.</strong> Focus disappeared when the menu closed in Build 14. In Build 15 it went back to the button.</p>
+            </details>
+          </fieldset>
+        </section>
+      </div>
+    </section>
+    <section class="topic">
+      <div class="evidence">
+        <h2>Row 2 · Form error and recovery</h2>
+        <div class="record"><p>Build 14 <strong data-result="Pass">Pass</strong></p><blockquote>An empty field showed an error. The form accepted the correction.</blockquote></div>
+        <div class="record"><p>Build 15 <strong data-result="Pass">Pass</strong></p><blockquote>The corrected field was accepted.</blockquote></div>
+      </div>
+      <div class="pairs">
+        <section class="pair">
+          <h3>Pair 3 of 8 · Correcting a field</h3>
+          <fieldset>
+            <legend>Build 15 was the first of the two builds to accept the correction.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Contradicted.</strong> Read the last sentence of the Build 14 note. The form accepted the correction then too.</p>
+            </details>
+          </fieldset>
+          <fieldset>
+            <legend>Both builds accepted the corrected entry.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Supported.</strong> The Build 14 note says the form accepted the correction. Build 15 says so too.</p>
+            </details>
+          </fieldset>
+        </section>
+        <section class="pair">
+          <h3>Pair 4 of 8 · Reading the error</h3>
+          <fieldset>
+            <legend>An empty field showed an error in Build 14.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Supported.</strong> The first note says what triggered the error.</p>
+            </details>
+          </fieldset>
+          <fieldset>
+            <legend>A screen reader announced the error in Build 14.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Untested.</strong> You’d need to check what the screen reader said when the error appeared. There’s no record of that here.</p>
+            </details>
+          </fieldset>
+        </section>
+      </div>
+    </section>
+    <section class="topic">
+      <div class="evidence">
+        <h2>Row 3 · Narrow viewport and page overflow</h2>
+        <div class="record"><p>Build 14 <strong data-result="Pass">Pass</strong></p><blockquote>Only the table scrolled sideways.</blockquote></div>
+        <div class="record"><p>Build 15 <strong data-result="Issue">Issue</strong></p><blockquote>The whole page scrolled sideways at 390 pixels.</blockquote></div>
+      </div>
+      <div class="pairs">
+        <section class="pair">
+          <h3>Pair 5 of 8 · Scrolling sideways</h3>
+          <fieldset>
+            <legend>Only the table scrolled sideways in Build 15.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Contradicted.</strong> That was Build 14. In Build 15 the rest of the page moved as well.</p>
+            </details>
+          </fieldset>
+          <fieldset>
+            <legend>At 390 pixels wide, the whole page scrolled sideways in Build 15.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Supported.</strong> The second note gives the width and says what moved. That’s why this row changed to Issue.</p>
+            </details>
+          </fieldset>
+        </section>
+        <section class="pair">
+          <h3>Pair 6 of 8 · Changing the width</h3>
+          <fieldset>
+            <legend>The whole page also scrolled sideways at 320 pixels wide in Build 15.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Untested.</strong> Both reports use a width of 390 pixels. Set the width to 320 and check again before adding that to the note.</p>
+            </details>
+          </fieldset>
+          <fieldset>
+            <legend>Both reports list a viewport of 390 × 844 CSS pixels.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Supported.</strong> Both sets of notes give the same width and height.</p>
+            </details>
+          </fieldset>
+        </section>
+      </div>
+    </section>
+    <section class="topic">
+      <div class="evidence">
+        <h2>Row 4 · Reduced-motion preference</h2>
+        <div class="record"><p>Build 14 <strong data-result="Blocked">Blocked</strong></p><blockquote>The test device had no motion setting available.</blockquote></div>
+        <div class="record"><p>Build 15 <strong data-result="Not run">Not run</strong></p><blockquote>(no note)</blockquote></div>
+      </div>
+      <div class="pairs">
+        <section class="pair">
+          <h3>Pair 7 of 8 · Checking reduced motion</h3>
+          <fieldset>
+            <legend>The reduced motion check was blocked in Build 14 and skipped in Build 15.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Supported.</strong> The device had no setting to change in Build 14. The Build 15 row says Not run.</p>
+            </details>
+          </fieldset>
+          <fieldset>
+            <legend>Build 15 respected the reduced motion setting.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Untested.</strong> There’s no result for that setting. Turn the setting on, reload the page and check an interaction that normally animates.</p>
+            </details>
+          </fieldset>
+        </section>
+      </div>
+    </section>
+    <section class="topic">
+      <div class="evidence">
+        <h2>All four checks</h2>
+        <table>
+          <caption>Case <a href="../test-cases/#how-title">Q16903</a></caption>
+          <thead><tr><th scope="col">Check</th><th scope="col">Build 14</th><th scope="col">Build 15</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Focus</th><td data-result="Issue">Issue</td><td data-result="Pass">Pass</td></tr>
+            <tr><th scope="row">Form</th><td data-result="Pass">Pass</td><td data-result="Pass">Pass</td></tr>
+            <tr><th scope="row">Layout</th><td data-result="Pass">Pass</td><td data-result="Issue">Issue</td></tr>
+            <tr><th scope="row">Motion</th><td data-result="Blocked">Blocked</td><td data-result="Not run">Not run</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pairs">
+        <section class="pair">
+          <h3>Pair 8 of 8 · Counting passes</h3>
+          <fieldset>
+            <legend>The same two checks passed both times.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Contradicted.</strong> Form recovery passed twice. The other pass was layout in Build 14 and keyboard focus in Build 15.</p>
+            </details>
+          </fieldset>
+          <fieldset>
+            <legend>Both builds had two passes. One check started passing and another started failing.</legend>
+            <details><summary>Show answer</summary>
+              <p><strong>Supported.</strong> Focus went from Issue to Pass. Layout went from Pass to Issue. Only three checks ran to completion in both builds.</p>
+            </details>
+          </fieldset>
+        </section>
+      </div>
+    </section>
+    <div id="turn" hidden>
+      <button type="button" id="back" class="quiet">Previous pair</button>
+      <button type="button" id="next">Next pair</button>
+    </div>
+  </div>
+  <section id="note" tabindex="-1">
+    <h2>What I’d put in the build note</h2>
+    <p>In Build 15, focus came back to the menu button. The form still accepted the corrected entry. At 390 pixels wide the whole page scrolled sideways. In Build 14 only the table did that.</p>
+    <p>Reduced motion still needs checking. The test device had no motion setting in Build 14. The check was skipped in Build 15.</p>
+  </section>
+  <section class="sources">
+    <h2>Check the original rows</h2>
+    <p>Open <a href="../#example">Compare browser test runs</a> and choose <strong>Try an example</strong>. Expand the notes under each check or read the <a href="https://github.com/johnfinnerty-nz/public-build-note-generator/blob/d8ad2b8a685e0d7477be09f9509aff918fa2e744/logic.js#L13-L17">two sets of sample notes in the source</a>.</p>
+    <p><a href="../test-cases/#how-title">Case Q16903</a> in the CSV has the same results. It records which checks passed. You need the written notes to know which button got focus.</p>
+  </section>
+</main>
+<footer><div class="wrap bar"><span>Build notes</span><a href="https://github.com/johnfinnerty-nz/public-build-note-generator/tree/browser-checks">Project source</a></div></footer>
+</body>
+</html>
