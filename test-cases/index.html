@@ -1,9 +1,7 @@
-<!doctype html>
-<html lang="en-NZ">
-<head>
+<!DOCTYPE html><html lang="en-NZ"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; font-src 'self'">
 <meta name="referrer" content="no-referrer">
 <title>What a pass count misses | 65,536 browser test cases by John Finnerty</title>
 <meta name="author" content="John Finnerty">
@@ -16,7 +14,7 @@
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="cases.css">
-<script src="picker.js" defer></script>
+<script src="picker.js" defer=""></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,13 +50,13 @@
   ]
 }
 </script>
-</head>
-<body>
+
+<link rel="stylesheet" href="/public-build-note-generator/studio/notes-fonts.css">
+<link rel="stylesheet" href="/public-build-note-generator/studio/notes.css"></head>
+<body data-view="test-cases">
 <a href="#main" class="skip">Skip to the test cases</a>
-<header><div class="wrap bar">
-<a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Build notes</a>
-<nav aria-label="Test data"><a href="../walkthrough/">Watch the example</a><a href="../">Compare runs</a></nav>
-</div></header>
+<header><div class="wrap bar"><a class="brand" href="/public-build-note-generator/"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"> <path stroke="none" d="M0 0h24v24H0z" fill="none"></path> <path d="M3 4a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-16"></path> <path d="M12 3v18"></path> </svg>Build notes</a>
+ <nav aria-label="Tools"><a href="/public-build-note-generator/">Compare runs</a><a href="/public-build-note-generator/walkthrough/">Walkthrough</a><a href="/public-build-note-generator/claim-checker/">Check a claim</a><a href="/public-build-note-generator/test-cases/" aria-current="page">Test cases</a></nav></div></header>
 <main class="wrap" id="main">
 <div class="label">Browser test comparison cases · Version 1</div>
 <h1>What a pass count misses</h1>
@@ -70,14 +68,14 @@
     <p>These are generated test cases. The counts tell you what’s possible under these rules. They can’t tell you how often it happens on real websites.</p>
   </div>
   <aside class="download" aria-label="Download test cases">
-    <a class="download-link" href="browser-checks-v1.csv" download>Download the CSV (2.03 MB)</a>
+    <a class="download-link" href="browser-checks-v1.csv" download="">Download the CSV (2.03 MB)</a>
     <p>65,536 rows · UTF-8 · Synthetic data</p>
     <p><a href="https://github.com/johnfinnerty-nz/public-build-note-generator/tree/browser-checks/test-cases">Source and verification code</a></p>
     <p>SHA-256 checksum</p>
     <code>23e950099b9a626aa539ac08091e636ade294c26cacbdabd1c56fa66c9ac0e43</code>
   </aside>
 </div>
-<section id="picker" aria-labelledby="picker-title" hidden>
+<section id="picker" aria-labelledby="picker-title" hidden="">
   <h2 id="picker-title">Find a case in the CSV</h2>
   <p>Choose a starting example or change any result. Look up the case ID in the file to see the expected counts.</p>
   <div class="tabs" role="group" aria-label="Starting examples">
@@ -124,5 +122,6 @@
 </article>
 </main>
 <footer><div class="wrap bar"><span>John Finnerty · Browser test comparison cases</span><a href="https://github.com/johnfinnerty-nz/public-build-note-generator/blob/browser-checks/LICENSE">Project licence</a></div></footer>
-</body>
-</html>
+
+
+</body></html>

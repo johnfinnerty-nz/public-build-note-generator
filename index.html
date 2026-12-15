@@ -1,10 +1,8 @@
-<!doctype html>
-<html lang="en-NZ">
-<head>
+<!DOCTYPE html><html lang="en-NZ"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
-  <meta name="google-site-verification" content="kWeZiirM1ef4F6U3CgtyEhqbqzg-VLc1Bpq5IhJUou8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'; font-src 'self'">
+  <meta name="google-site-verification" content="kWeZiirM1ef4F6U3CgtyEhqbqzg-VLc1Bpq5IhJUou8">
   <meta name="referrer" content="no-referrer">
   <title>Compare browser test runs | John Finnerty</title>
   <meta name="description" content="Compare keyboard, form, layout and motion checks across two builds. Open local QA reports or enter results, then save a Markdown comparison. A tool by John Finnerty.">
@@ -33,30 +31,29 @@
     "license": "https://github.com/johnfinnerty-nz/public-build-note-generator/blob/browser-checks/LICENSE"
   }
   </script>
-  <script src="logic.js" defer></script>
-  <script src="compare.js" defer></script>
-</head>
-<body>
+  <script src="logic.js" defer=""></script>
+  <script src="compare.js" defer=""></script>
+
+<link rel="stylesheet" href="/public-build-note-generator/studio/notes-fonts.css">
+<link rel="stylesheet" href="/public-build-note-generator/studio/notes.css"></head>
+<body data-view="comparison">
 <a class="skip" href="#workspace">Skip to the comparison</a>
-<header>
-  <div class="wrap bar"><div class="brand"><img src="mark.svg" width="32" height="32" alt="">Build notes</div>
-    <nav aria-label="Project"><a href="#guide">How it works</a><a href="https://github.com/johnfinnerty-nz/public-build-note-generator/tree/browser-checks">Source code</a></nav>
-  </div>
-</header>
+<header><div class="wrap bar"><a class="brand" href="/public-build-note-generator/"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"> <path stroke="none" d="M0 0h24v24H0z" fill="none"></path> <path d="M3 4a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-16"></path> <path d="M12 3v18"></path> </svg>Build notes</a>
+ <nav aria-label="Tools"><a href="/public-build-note-generator/" aria-current="page">Compare runs</a><a href="/public-build-note-generator/walkthrough/">Walkthrough</a><a href="/public-build-note-generator/claim-checker/">Check a claim</a><a href="/public-build-note-generator/test-cases/">Test cases</a></nav></div></header>
 <main class="wrap">
-  <div class="intro">
+  <a class="how-link" href="#guide">How it works</a><div class="intro">
     <div><h1>Compare browser test runs</h1>
-      <p class="lead">See what started failing, what now passes and what still needs checking.</p>
+      <p class="lead">Open two reports or enter the results by hand. Compare the same four checks and save a Markdown summary.</p>
       <p class="by">By <a href="https://www.johnfinnerty.co.nz/about-john-finnerty.html">John Finnerty</a> <span>·</span> Christchurch, New Zealand <span>·</span> <a href="walkthrough/" target="_blank" rel="noopener" aria-label="Watch the 52-second example (opens in a new tab)">Watch the 52-second example</a></p>
     </div>
-    <div class="actions" id="actions" hidden>
+    <div class="actions" id="actions" hidden="">
       <button id="example" type="button">Try an example</button>
       <button id="reset" type="button" class="quiet">Clear</button>
     </div>
   </div>
   <noscript><p>Enable JavaScript for the interactive comparison, or use the <a href="https://github.com/johnfinnerty-nz/public-build-note-generator/blob/main/docs/browser-interaction-checks.md">printable worksheet</a> to compare results by hand.</p></noscript>
-  <div id="workspace" hidden tabindex="-1">
-    <p class="banner" id="message" role="status" hidden></p>
+  <div id="workspace" hidden="" tabindex="-1">
+    <p class="banner" id="message" role="status" hidden=""></p>
     <div class="runs" id="runs"></div>
     <p id="context" class="context" aria-live="polite"></p>
     <section class="matrix" aria-labelledby="checks-heading">
@@ -68,7 +65,7 @@
     <section aria-labelledby="note-title" class="export">
       <div><h2 id="note-title">Comparison note</h2><p>Review the details before you share the file.</p></div>
       <div class="actions"><button id="preview" aria-controls="report" aria-expanded="false" class="quiet" type="button">Preview</button><button id="save" type="button">Save Markdown</button></div>
-      <pre id="report" hidden tabindex="0" aria-label="Markdown preview"></pre>
+      <pre id="report" hidden="" tabindex="0" aria-label="Markdown preview"></pre>
     </section>
   </div>
   <section class="guide" id="guide" aria-labelledby="guide-title">
@@ -87,11 +84,12 @@
     </div>
   </section>
 </main>
-<footer><div class="wrap bar"><span>Browser test comparison by John Finnerty</span><a href="https://github.com/johnfinnerty-nz/public-build-note-generator/blob/browser-checks/LICENSE">MIT licence</a></div></footer>
+<footer><div class="wrap bar"><span>Browser test comparison by John Finnerty</span><a href="https://github.com/johnfinnerty-nz/public-build-note-generator/blob/browser-checks/LICENSE">MIT licence</a><nav class="utility-links" aria-label="More about this page"><a href="#guide">How it works</a><a href="https://github.com/johnfinnerty-nz/public-build-note-generator/tree/browser-checks">Source code</a></nav></div></footer>
 <dialog id="replace" aria-labelledby="confirm-title">
   <h2 id="confirm-title">Replace your results?</h2>
   <p id="prompt"></p>
-  <div class="actions"><button type="button" class="quiet" id="cancel" autofocus>Cancel</button><button type="button" id="confirm">Replace</button></div>
+  <div class="actions"><button type="button" class="quiet" id="cancel" autofocus="">Cancel</button><button type="button" id="confirm">Replace</button></div>
 </dialog>
-</body>
-</html>
+
+
+</body></html>

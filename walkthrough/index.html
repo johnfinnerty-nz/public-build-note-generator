@@ -1,9 +1,7 @@
-<!doctype html>
-<html lang="en-NZ">
-<head>
+<!DOCTYPE html><html lang="en-NZ"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; media-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; media-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self'">
   <meta name="referrer" content="no-referrer">
   <title>Two passes, one new bug | Browser testing with John Finnerty</title>
   <meta name="description" content="A 52-second comparison of a fictional booking form by John Finnerty. Watch keyboard focus return to the menu and spot a new sideways scroll at 390 pixels.">
@@ -42,14 +40,14 @@
   "transcript": "The fictional booking form passes two checks in Build 14 and two in Build 15. The same total hides a change. Compare the same booking form in Firefox 132 at 390 by 844 CSS pixels. Only the build label changes. Press Escape to close the menu. Keyboard focus disappears in Build 14. In Build 15 the focus outline returns to the menu button. That check now passes. In Build 14 only the table moves sideways. In Build 15 the heading and the rest of the page move too. At 390 pixels wide, that is a new layout issue. The form accepts the corrected entry in both runs. Reduced motion was blocked in Build 14 and skipped in Build 15. It still needs a test. Three of four checks ran in both builds. Focus now passes, form recovery still passes and layout now has an issue. The fourth check was not retested. In Compare browser test runs, choose Try an example, open the evidence for each check and use Save Markdown to keep the comparison."
 }
   </script>
-  <script src="chapters.js" defer></script>
-</head>
-<body>
+  <script src="chapters.js" defer=""></script>
+
+<link rel="stylesheet" href="/public-build-note-generator/studio/notes-fonts.css">
+<link rel="stylesheet" href="/public-build-note-generator/studio/notes.css"></head>
+<body data-view="walkthrough">
 <a class="skip" href="#video">Skip to the video</a>
-<header><div class="wrap bar">
-  <a class="brand" href="../"><img src="../mark.svg" alt="" width="32" height="32">Build notes</a>
-  <nav aria-label="Tutorial"><a href="#transcript">Transcript</a><a href="../">Compare runs</a></nav>
-</div></header>
+<header><div class="wrap bar"><a class="brand" href="/public-build-note-generator/"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"> <path stroke="none" d="M0 0h24v24H0z" fill="none"></path> <path d="M3 4a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-16"></path> <path d="M12 3v18"></path> </svg>Build notes</a>
+ <nav aria-label="Tools"><a href="/public-build-note-generator/">Compare runs</a><a href="/public-build-note-generator/walkthrough/" aria-current="page">Walkthrough</a><a href="/public-build-note-generator/claim-checker/">Check a claim</a><a href="/public-build-note-generator/test-cases/">Test cases</a></nav></div></header>
 <main class="wrap">
   <div class="intro">
     <div><h1>Two passes, one new bug</h1>
@@ -59,11 +57,11 @@
   </div>
   <div class="player-grid">
     <figure>
-      <video id="video" aria-label="Two passes, one new bug" aria-describedby="video-note" controls playsinline preload="metadata" poster="poster.png" width="1920" height="1080" src="two-passes-one-new-bug.mp4" tabindex="0">
+      <video id="video" aria-label="Two passes, one new bug" aria-describedby="video-note" controls="" playsinline="" preload="metadata" poster="poster.png" width="1920" height="1080" src="two-passes-one-new-bug.mp4" tabindex="0">
         <track kind="subtitles" src="comparison.vtt" label="English" srclang="en">
         <a href="two-passes-one-new-bug.mp4">Open the MP4 video</a>
       </video>
-      <figcaption id="video-note"><a href="https://www.youtube.com/watch?v=AudlDsuQ66I">Watch on YouTube</a><a href="two-passes-one-new-bug.mp4" download>Download MP4 (2.3 MB)</a><a href="comparison.vtt" download>English subtitles</a></figcaption>
+      <figcaption id="video-note"><a href="https://www.youtube.com/watch?v=AudlDsuQ66I">Watch on YouTube</a><a href="two-passes-one-new-bug.mp4" download="">Download MP4 (2.3 MB)</a><a href="comparison.vtt" download="">English subtitles</a></figcaption>
     </figure>
     <aside aria-label="Video chapters">
       <h2>Jump to a chapter</h2>
@@ -94,6 +92,7 @@
     </dl>
   </section>
 </main>
-<footer><div class="wrap bar"><span>John Finnerty · Christchurch, New Zealand</span><a href="https://github.com/johnfinnerty-nz/public-build-note-generator/tree/browser-checks/walkthrough">Project source</a></div></footer>
-</body>
-</html>
+<footer><div class="wrap bar"><span>John Finnerty · Christchurch, New Zealand</span><a href="https://github.com/johnfinnerty-nz/public-build-note-generator/tree/browser-checks/walkthrough">Project source</a><nav class="utility-links" aria-label="More about this page"><a href="#transcript">Transcript</a></nav></div></footer>
+
+
+</body></html>

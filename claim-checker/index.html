@@ -1,9 +1,7 @@
-<!doctype html>
-<html lang="en-NZ">
-<head>
+<!DOCTYPE html><html lang="en-NZ"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; font-src 'self'">
   <meta name="referrer" content="no-referrer">
   <title>Check a build note against two test reports | John Finnerty</title>
   <meta name="description" content="Both builds passed two checks. Did the same checks pass? Compare eight pairs of sentences with the test notes for a fictional booking form.">
@@ -28,21 +26,21 @@
     "isBasedOn": "https://github.com/johnfinnerty-nz/public-build-note-generator/blob/d8ad2b8a685e0d7477be09f9509aff918fa2e744/logic.js#L13-L17"
   }
   </script>
-  <script defer src="claims.js"></script>
-</head>
-<body>
+  <script defer="" src="claims.js"></script>
+
+<link rel="stylesheet" href="/public-build-note-generator/studio/notes-fonts.css">
+<link rel="stylesheet" href="/public-build-note-generator/studio/notes.css"></head>
+<body data-view="claim-checker">
 <a class="skip" href="#practice">Skip to the sentences</a>
-<header><div class="wrap bar">
-  <a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Build notes</a>
-  <nav aria-label="Build notes"><a href="../">Compare runs</a><a href="../walkthrough/">Watch the example</a></nav>
-</div></header>
+<header><div class="wrap bar"><a class="brand" href="/public-build-note-generator/"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"> <path stroke="none" d="M0 0h24v24H0z" fill="none"></path> <path d="M3 4a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-16"></path> <path d="M12 3v18"></path> </svg>Build notes</a>
+ <nav aria-label="Tools"><a href="/public-build-note-generator/">Compare runs</a><a href="/public-build-note-generator/walkthrough/">Walkthrough</a><a href="/public-build-note-generator/claim-checker/" aria-current="page">Check a claim</a><a href="/public-build-note-generator/test-cases/">Test cases</a></nav></div></header>
 <main class="wrap">
   <h1>Check a build note against two test reports</h1>
   <p class="by">By <a href="https://www.johnfinnerty.co.nz/about-john-finnerty.html">John Finnerty</a> · <time datetime="2026-12-13">13 December 2026</time></p>
   <p class="lead">“Two checks passed” and “the same two checks passed” sound much the same. Only one of them is right for this booking form.</p>
   <p>Check each sentence against the notes. Choose <strong>Supported</strong> if the notes back it up, <strong>Contradicted</strong> if they say otherwise or <strong>Untested</strong> if neither report gives you the result you’d need.</p>
   <div id="practice" tabindex="-1">
-    <div id="tools" hidden>
+    <div id="tools" hidden="">
       <div id="numbers" role="group" aria-label="Go to a pair"></div>
       <span id="count"></span>
       <button type="button" id="mode" class="quiet">Show all pairs</button>
@@ -221,7 +219,7 @@
         </section>
       </div>
     </section>
-    <div id="turn" hidden>
+    <div id="turn" hidden="">
       <button type="button" id="back" class="quiet">Previous pair</button>
       <button type="button" id="next">Next pair</button>
     </div>
@@ -238,5 +236,6 @@
   </section>
 </main>
 <footer><div class="wrap bar"><span>Build notes</span><a href="https://github.com/johnfinnerty-nz/public-build-note-generator/tree/browser-checks">Project source</a></div></footer>
-</body>
-</html>
+
+
+</body></html>
