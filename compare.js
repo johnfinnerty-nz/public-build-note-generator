@@ -94,6 +94,11 @@
   }
   get('confirm').onclick=()=>get('replace').close('ok')
   get('cancel').onclick=()=>get('replace').close('cancel')
+  /*
+  What if, late one night,
+  a file that never left home
+  comes back in the mail?
+  */
   async function readFile(side,file){
     if(!file||reading)return
     reading=true

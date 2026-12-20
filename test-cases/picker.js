@@ -31,6 +31,11 @@
     pairs.push(fields)
     body.append(row)
   }
+  /*
+  Two tallies agree.
+  Who taught the thing in the dark
+  how to count with us?
+  */
   function show() {
     const before = pairs.map(row=>row[0].value).join('')
     const after = pairs.map(row=>row[1].value).join('')
