@@ -2,23 +2,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'; font-src 'self'">
-  <meta name="google-site-verification" content="kWeZiirM1ef4F6U3CgtyEhqbqzg-VLc1Bpq5IhJUou8">
   <meta name="referrer" content="no-referrer">
   <title>Compare browser test runs | John Finnerty</title>
   <meta name="description" content="Compare keyboard, form, layout and motion checks across two builds. Open local QA reports or enter results, then save a Markdown comparison. A tool by John Finnerty.">
   <meta name="author" content="John Finnerty">
-  <link rel="canonical" href="https://johnfinnerty-nz.github.io/public-build-note-generator/">
+  <link rel="canonical" href="https://finnerty.me/build-notes/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Compare browser test runs | John Finnerty">
   <meta property="og:description" content="Check what changed between two builds and save the evidence in Markdown.">
-  <meta property="og:url" content="https://johnfinnerty-nz.github.io/public-build-note-generator/">
+  <meta property="og:url" content="https://finnerty.me/build-notes/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "url": "https://johnfinnerty-nz.github.io/public-build-note-generator/",
+    "url": "https://finnerty.me/build-notes/",
     "name": "Compare browser test runs",
     "description": "Compare two sets of browser checks and save the results as a Markdown note.",
     "inLanguage": "en-NZ",
@@ -34,12 +33,12 @@
   <script src="logic.js" defer=""></script>
   <script src="compare.js" defer=""></script>
 
-<link rel="stylesheet" href="/public-build-note-generator/studio/notes-fonts.css">
-<link rel="stylesheet" href="/public-build-note-generator/studio/notes.css"></head>
+<link rel="stylesheet" href="/build-notes/studio/notes-fonts.css">
+<link rel="stylesheet" href="/build-notes/studio/notes.css"></head>
 <body data-view="comparison">
 <a class="skip" href="#workspace">Skip to the comparison</a>
-<header><div class="wrap bar"><a class="brand" href="/public-build-note-generator/"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"> <path stroke="none" d="M0 0h24v24H0z" fill="none"></path> <path d="M3 4a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-16"></path> <path d="M12 3v18"></path> </svg>Build notes</a>
- <nav aria-label="Tools"><a href="/public-build-note-generator/" aria-current="page">Compare runs</a><a href="/public-build-note-generator/walkthrough/">Walkthrough</a><a href="/public-build-note-generator/claim-checker/">Check a claim</a><a href="/public-build-note-generator/test-cases/">Test cases</a></nav></div></header>
+<header><div class="wrap bar"><a class="brand" href="/build-notes/"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"> <path stroke="none" d="M0 0h24v24H0z" fill="none"></path> <path d="M3 4a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-16"></path> <path d="M12 3v18"></path> </svg>Build notes</a>
+ <nav aria-label="Tools"><a href="/build-notes/" aria-current="page">Compare runs</a><a href="/build-notes/walkthrough/">Walkthrough</a><a href="/build-notes/claim-checker/">Check a claim</a><a href="/build-notes/test-cases/">Test cases</a></nav></div></header>
 <main class="wrap">
   <a class="how-link" href="#guide">How it works</a><div class="intro">
     <div><h1>Compare browser test runs</h1>
@@ -73,7 +72,7 @@
     <div class="guide-grid">
       <div><h3>Compare the same task</h3>
         <p>Open two Markdown reports from the <a href="https://github.com/johnfinnerty-nz/public-build-note-generator/blob/main/examples/interaction-qa-kit.html">interaction QA kit</a> or enter the results yourself. Use the same page label, browser version and viewport for both runs. Keep the build number separate.</p>
-        <p>Use a short label for private pages. The tool reads your files in this tab. Save the comparison before closing the tab. GitHub Pages <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">logs visits</a> for security.</p>
+        <p>Use a short label for private pages. The tool reads your reports in this tab and keeps them in your browser. Save the comparison before closing the tab.</p>
       </div>
       <div><h3>Check the evidence</h3>
         <p>Suppose the menu closed on the first build, but keyboard focus vanished. You see focus return to the button on the second build. Record <strong>Issue</strong> then <strong>Pass</strong>. Write down where focus went on each run.</p>
