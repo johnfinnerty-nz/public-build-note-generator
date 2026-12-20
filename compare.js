@@ -43,7 +43,31 @@
       get('n'+side+i).value=run.notes[i]
     })
   }
+  // The comparison lives in this tab. Keep it here when a reader opens a reference.
+  const homeUrl = document.querySelector('header a[aria-current="page"]')?.href
+  const otherPages = []
+  for (const link of document.querySelectorAll('a[href]:not([target]):not([href^="#"])')) {
+    if (link.href === homeUrl) link.href = '#workspace'
+    else otherPages.push(link)
+  }
+  let protectingDraft = false
+  function updateNavigation(hasDraft) {
+    if (protectingDraft === hasDraft) return
+    protectingDraft = hasDraft
+    for (const link of otherPages) {
+      if (hasDraft) {
+        link.target = '_blank'
+        link.rel = 'noopener'
+        link.title = 'Opens in a new tab to keep your comparison here'
+      } else {
+        link.removeAttribute('target')
+        link.removeAttribute('rel')
+        link.removeAttribute('title')
+      }
+    }
+  }
   function refresh(){
+    updateNavigation(!empty(0) || !empty(1))
     const runs=current()
     const report=D.compare(...runs)
     get('context').textContent=report.context
