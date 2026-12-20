@@ -23,7 +23,7 @@ Use [four browser checks](docs/browser-interaction-checks.md) to document keyboa
 
 ## Compare two runs
 
-[Compare browser test runs](https://johnfinnerty-nz.github.io/public-build-note-generator/) in the browser. Enter the results for both runs, open two Markdown reports from the QA kit or try the fictional example. You can save the comparison as Markdown for a build note.
+[Compare browser test runs](https://finnerty.me/build-notes/) in the browser. Enter the results for both runs, open two Markdown reports from the QA kit or try the fictional example. You can save the comparison as Markdown for a build note.
 
 Use the same page label, browser version and viewport for both runs. If any of those differ or are missing, the tool shows the two results side by side and leaves the change totals out. Your entries stay in the tab until you export them. The [comparison source](https://github.com/johnfinnerty-nz/public-build-note-generator/tree/browser-checks) is on its own branch.
 
